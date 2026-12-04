@@ -29,15 +29,30 @@ class main {
 				}
 			}
 
-			System.out.println("After " + place + "s place: " + Arrays.toString(arr));
+			System.out.println("after " + place + ": " + arr);
 		}
 	}
 
-	public static void main(String args[]) {
-		int[] nums = {82, 901, 100, 12, 150, 77, 55, 23};
+	public static boolean isSorted(int[] arr) {
+		for (int i = 1; i < arr.length; i++) {
+			if (arr[i - 1] > arr[i]) return false;
+		}
+		return true;
+	}
 
-		System.out.println("Before: " + Arrays.toString(nums));
+	public static void main(String args[]) {
+		int size = 10000;
+		int[] nums = new int[size];
+		for (int i = 0; i < size; i++) {
+			nums[i] = (int)(Math.random() * 100000);
+		}
+
+		System.out.println("before: " + nums);
+		long start = System.nanoTime();
 		radixSort(nums);
-		System.out.println("Sorted: " + Arrays.toString(nums));
+		long elapsed = System.nanoTime() - start;
+		System.out.println("sorted: " + nums);
+		System.out.println("is sorted: " + isSorted(nums));
+		System.out.println("time: " + elapsed / 1000000.0 + " ms");
 	}
 }
