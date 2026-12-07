@@ -35,9 +35,7 @@ public class myQueue {
 	public int dequeue(){
 		Node temp = head;
 		head = head.getNext();
-		if (head == null) {
-			tail = null;
-		}
+		if (head == null) tail = null;
 		return temp.getData();
 	}
 

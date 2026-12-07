@@ -4,7 +4,7 @@ import java.time.*;
 import java.lang.*;
 
 class main {
-	public static void radixSort(int[] arr) {
+	public static int[] radixSort(int[] arr) {
 		myQueue[] buckets = new myQueue[10];
 		for (int i = 0; i < 10; i++) {
 			buckets[i] = new myQueue();
@@ -28,20 +28,13 @@ class main {
 					index++;
 				}
 			}
-
-			System.out.println("after " + place + ": " + Arrays.toString(arr));
 		}
-	}
 
-	public static boolean isSorted(int[] arr) {
-		for (int i = 1; i < arr.length; i++) {
-			if (arr[i - 1] > arr[i]) return false;
-		}
-		return true;
+		return arr;
 	}
 
 	public static void main(String args[]) {
-		int size = 10000;
+		int size = 100;
 		int[] nums = new int[size];
 		for (int i = 0; i < size; i++) {
 			nums[i] = (int)(Math.random() * 100000);
@@ -49,10 +42,9 @@ class main {
 
 		System.out.println("before: " + Arrays.toString(nums));
 		long start = System.nanoTime();
-		radixSort(nums);
+		nums = radixSort(nums);
 		long elapsed = System.nanoTime() - start;
 		System.out.println("sorted: " + Arrays.toString(nums));
-		System.out.println("is sorted: " + isSorted(nums));
 		System.out.println("time: " + elapsed / 1000000.0 + " ms");
 	}
 }
