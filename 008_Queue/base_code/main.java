@@ -29,7 +29,7 @@ class main {
 				}
 			}
 
-			System.out.println("after " + place + ": " + arr);
+			System.out.println("after " + place + ": " + Arrays.toString(arr));
 		}
 	}
 
@@ -47,11 +47,11 @@ class main {
 			nums[i] = (int)(Math.random() * 100000);
 		}
 
-		System.out.println("before: " + nums);
+		System.out.println("before: " + Arrays.toString(nums));
 		long start = System.nanoTime();
 		radixSort(nums);
 		long elapsed = System.nanoTime() - start;
-		System.out.println("sorted: " + nums);
+		System.out.println("sorted: " + Arrays.toString(nums));
 		System.out.println("is sorted: " + isSorted(nums));
 		System.out.println("time: " + elapsed / 1000000.0 + " ms");
 	}
